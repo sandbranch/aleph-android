@@ -11,7 +11,7 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-aleph-core = { git = "https://github.com/sandbranch/aleph-rust", rev = "28cee7c" }
+aleph-core = { git = "https://github.com/sandbranch/aleph-rust", rev = "f771282" }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 jni = "0.21"
 serde_json = "1"

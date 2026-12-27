@@ -14,7 +14,7 @@ dependencies = [
 [[package]]
 name = "aleph-core"
 version = "0.3.4"
-source = "git+https://github.com/sandbranch/aleph-rust?rev=28cee7c#28cee7c12cb2d61f76a5262ac7a0c9a93d01fa1c"
+source = "git+https://github.com/sandbranch/aleph-rust?rev=f771282#f7712821e1926782ffa303b9560aee6cc68879ee"
 dependencies = [
  "chrono",
  "fancy-regex",
