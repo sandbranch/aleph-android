@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// The key that releases are signed with is kept outside the repository.
+// Without it a release is signed with the computer's own debug key.
+val key = File(System.getProperty("user.home"), ".android/aleph-android.properties").takeIf { it.exists() }
+    ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
 
 android {
     namespace = "io.github.sandbranch.aleph"
@@ -14,9 +21,16 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+    signingConfigs {
+        if (key != null) create("release") {
+            storeFile = file(key.getProperty("storeFile"))
+            storePassword = key.getProperty("storePassword")
+            keyAlias = key.getProperty("keyAlias")
+            keyPassword = key.getProperty("keyPassword")
+        }
+    }
     buildTypes {
-        // To be installed by hand: signed with this computer's debug key until there is one of its own.
-        release { signingConfig = signingConfigs.getByName("debug") }
+        release { signingConfig = signingConfigs.getByName(if (key != null) "release" else "debug") }
     }
     buildFeatures { compose = true }
     compileOptions {

@@ -14,6 +14,8 @@ if [ ! -d "$(rustc --print sysroot 2>/dev/null)/lib/rustlib/aarch64-linux-androi
     [ -d "$t/../lib/rustlib/aarch64-linux-android" ] && PATH="$t:$PATH"
   done
 fi
+# Where things lie on the computer that builds stays out of the library.
+hide="--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo --remap-path-prefix=$(pwd -P)=aleph-phone"
 [ $# -gt 0 ] || set -- arm64-v8a armeabi-v7a x86_64
 for abi in "$@"; do
   case $abi in
@@ -25,7 +27,7 @@ for abi in "$@"; do
   up=$(echo "$target" | tr a-z- A-Z_)
   # 16 KB pages, which newer phones have.
   env "CARGO_TARGET_${up}_LINKER=$cc" "CC_${target//-/_}=$cc" "AR_${target//-/_}=$bin/llvm-ar" \
-    "CARGO_TARGET_${up}_RUSTFLAGS=-C link-arg=-Wl,-z,max-page-size=16384" \
+    "CARGO_TARGET_${up}_RUSTFLAGS=-C link-arg=-Wl,-z,max-page-size=16384 $hide" \
     cargo build --release --locked --lib --target "$target"
   install -D "target/$target/release/libaleph_phone.so" "../app/src/main/jniLibs/$abi/libaleph_phone.so"
 done

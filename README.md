@@ -4,6 +4,8 @@
 
 <p><img src="docs/notebook.png" width="200" alt="The Notebook"> <img src="docs/page.png" width="200" alt="A project's page, with its fields and what mentions it"> <img src="docs/day.png" width="200" alt="Today, with a note just captured"> <img src="docs/dark.png" width="200" alt="A person's page in the dark theme"></p>
 
+[Download](https://github.com/sandbranch/aleph-android/releases/latest) the `.apk` and open it on a phone with Android 10 or newer. Android asks first whether the browser or file manager may install apps.
+
 ## What it does
 
 - Opens on today. The Notebook, Calendar, Library, tags, properties and favorites are a tap away.
