@@ -1,0 +1,25 @@
+[package]
+name = "aleph-phone"
+description = "Aleph's workspace for an Android app: Org files read by aleph-core, and handed over page by page"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.93"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+aleph-core = { git = "https://github.com/sandbranch/aleph-rust", rev = "28cee7c" }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+jni = "0.21"
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true
+panic = "unwind"
