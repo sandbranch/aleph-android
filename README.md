@@ -17,7 +17,7 @@
 
 The screens are Kotlin and Jetpack Compose. The workspace is read by `aleph-core`, the same Rust that [aleph-rust](https://github.com/sandbranch/aleph-rust) runs on the desktop, built into the app (`rust/`).
 
-**It never changes an Org file.** You choose the workspace's folder with Android's own picker, in the phone's storage or in an app that syncs it. The app reads a copy of its own. A captured note goes into the folder as a small file of its own, `captures/<id>.json`, in the format of Aleph's iPhone app. The desktop puts it in its day and deletes the file. Aleph does this by itself; aleph-rust does once Settings › Storage › "Work with the phone" is on, in versions after 0.3.4.
+**It never changes an Org file.** You choose the workspace's folder with Android's own picker, in the phone's storage or in an app that syncs it. The app reads a copy of its own. A captured note goes into the folder as a small file of its own, `captures/<id>.json`, in the format of Aleph's iPhone app. The desktop puts it in its day and deletes the file. Aleph does this by itself; aleph-rust 0.3.6 does once Settings › Storage › "Work with the phone" is on.
 
 A note stays on the phone until the folder gives back the same bytes, so one taken while the folder is away isn't lost.
 
